@@ -55,12 +55,16 @@ public class SpawnCheck {
 
     public SpawnCheck() {
         MinecraftForge.EVENT_BUS.addListener(this::onRegisterCommands);
+        HurtCheck.register();
     }
 
     private void onRegisterCommands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("infectiouspatchverify")
                 .then(Commands.literal("setup").executes(SpawnCheck::setup))
-                .then(Commands.literal("run").executes(SpawnCheck::run)));
+                .then(Commands.literal("run").executes(SpawnCheck::run))
+                .then(Commands.literal("hurt").executes(HurtCheck::hurt))
+                .then(Commands.literal("wire").executes(HurtCheck::wire))
+                .then(Commands.literal("cost").executes(HurtCheck::cost)));
     }
 
     private static int setup(CommandContext<CommandSourceStack> ctx) {
@@ -161,7 +165,7 @@ public class SpawnCheck {
     }
 
     /** Removes everything a spawn left in the cell; returns how many entities besides the spawned one there were. */
-    private static int clearCell(ServerLevel level, BlockPos cell, Entity spawned) {
+    static int clearCell(ServerLevel level, BlockPos cell, Entity spawned) {
         int others = 0;
         for (Entity entity : level.getEntitiesOfClass(Entity.class, new AABB(cell).inflate(8), e -> !(e instanceof Player))) {
             if (entity != spawned) {
@@ -191,7 +195,7 @@ public class SpawnCheck {
         }
     }
 
-    private static void say(CommandContext<CommandSourceStack> ctx, String message) {
+    static void say(CommandContext<CommandSourceStack> ctx, String message) {
         ctx.getSource().sendSuccess(() -> Component.literal("[infectiouspatchverify] " + message), false);
     }
 }

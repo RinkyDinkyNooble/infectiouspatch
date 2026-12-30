@@ -17,7 +17,7 @@ An <span style="color:#e67e23"><strong>unofficial</strong></span>, <span style="
   </tr>
   <tr>
     <td><strong>Mod version</strong></td>
-    <td>1.0.3</td>
+    <td>1.0.4</td>
   </tr>
   <tr>
     <td><strong>Minecraft</strong></td>
@@ -41,9 +41,10 @@ An <span style="color:#e67e23"><strong>unofficial</strong></span>, <span style="
 
 ## What It Fixes
 
-*   **<span style="color:#2dc26b">Lootdrop message</span>**: The Lootdrop's spawn announcement (tellraw and sound cue) ignored the `enableLootdrops` gamerule entirely, so it played even when the gamerule was set to false. This patch makes it so that <span style="color:#2dc26b"><strong>no message displays</strong></span> when the lootdrop is summoned.
+*   **<span style="color:#2dc26b">Lootdrop message</span>**: The Lootdrop's spawn announcement (tellraw and sound cue) ignored the <strong>enableLootdrops</strong> gamerule entirely, so it played even when the gamerule was set to false. This patch makes it so that <span style="color:#2dc26b"><strong>no message displays</strong></span> when the lootdrop is summoned.
 *   **<span style="color:#e03e2d">Hardcoded drops</span>**: This mod <span style="color:#e03e2d"><strong>disables</strong></span> all hardcoded entity death <span style="color:#f1c40f"><strong>drops</strong></span> mod-wide, so loot can be rebuilt cleanly through LootJS or real loot tables instead.
-*   **<span style="color:#e67e23">Placed zombies in lit places</span>** <span style="color:#3598db">(new in 1.0.3)</span>: Zombies from <strong>spawners, commands, spawn eggs and other placed spawns</strong> now stay in lit places. Infectious removed them as they spawned when no player was within 5 blocks and the spot was lit, which emptied spawners and `/summon` in lit rooms. <strong>Natural spawns keep that check</strong>, so light still keeps zombies off lit streets and out of bases. This covers the 96 Infectious mob types that have the check.
+*   **<span style="color:#e67e23">Placed zombies in lit places</span>** <span style="color:#3598db">(new in 1.0.3)</span>: Zombies from <strong>spawners, commands, spawn eggs and other placed spawns</strong> now stay in lit places. Infectious removed them as they spawned when no player was within 5 blocks and the spot was lit, which emptied spawners and /summon in lit rooms. <strong>Natural spawns keep that check</strong>, so light still keeps zombies off lit streets and out of bases. This covers the 96 Infectious mob types that have the check.
+*   **<span style="color:#f1c40f">Hurt sound spam</span>** <span style="color:#3598db">(new in 1.0.4)</span>: A Giant Zombie standing on barbed wire played its hurt sound without end. Its hurt sound, and that of 18 other Infectious mobs, now plays <strong>only for hits that count</strong>. Damage is unchanged.
 
 <span style="color:#e03e2d"><strong>NOTE</strong></span>: This mod does <strong>not</strong> connect lootdrop spawning to the gamerule. To disable the lootdrop entity, you can use the mod: [Bad Mobs](https://www.curseforge.com/minecraft/mc-mods/bad-mobs)
 

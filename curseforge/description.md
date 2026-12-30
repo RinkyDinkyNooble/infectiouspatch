@@ -1,78 +1,9 @@
-# Infectious Lootdrop Message Patch
+<p style="text-align:center"><a href="https://www.curseforge.com/minecraft/mc-mods/infectious-zombie-apocalypse" rel="nofollow"><img src="https://img.shields.io/badge/Requires-Infectious%201.7-e03e2d?style=for-the-badge&amp;labelColor=1c121a" alt="Requires: Infectious 1.7"></a> <img src="https://img.shields.io/badge/Forge-47%2B-7a2a66?style=for-the-badge&amp;labelColor=1c121a" alt="Forge: 47+"> <img src="https://img.shields.io/badge/Install%20on-Server%20or%20Single%20Player-7a2a66?style=for-the-badge&amp;labelColor=1c121a" alt="Install on: Server or Single Player"> <a href="https://github.com/RinkyDinkyNooble/infectiouspatch" rel="nofollow"><img src="https://img.shields.io/badge/Source-GitHub-7a2a66?style=for-the-badge&amp;labelColor=1c121a" alt="Source: GitHub"></a></p>
 
-An <span style="color:#e67e23"><strong>unofficial</strong></span>, <span style="color:#e67e23"><strong>unaffiliated</strong></span> companion mod for Infectious <span style="color:#f1c40f">(not made, endorsed, or supported by the original Infectious author)</span>. It fixes a few specific Infectious bugs and leaves everything else about the mod's zombies looking and playing the same.
+<div style="background-color:#1c121a;border:1px solid #452b3f;color:#f3e8f0"><p style="background-color:#7a2a66;color:#f3e8f0;font-size:13px"><strong>00 // BRIEFING</strong></p><p style="font-size:17px;color:#f3e8f0"><em>The zombies you place stay, even with the lights on.</em></p><p style="color:#f3e8f0">An unofficial patch for <a style="color:#eba9d6" href="https://www.curseforge.com/minecraft/mc-mods/infectious-zombie-apocalypse" rel="nofollow">Infectious</a> that fixes its vanishing zombies, endless hurt sounds and Lootdrop gamerule. Made for the modpack <a style="color:#eba9d6" href="https://www.curseforge.com/minecraft/modpacks/apocalypse-begins-zombie-apocalypse" rel="nofollow">Apocalypse Begins</a>. <span style="color:#ff5a6a"><strong>Infectious itself is still required.</strong></span></p></div>
 
-<span style="color:#e03e2d"><strong>Requires</strong></span> [Infectious - Zombie Apocalypse](https://www.curseforge.com/minecraft/mc-mods/infectious-zombie-apocalypse)
+<table><tr><td align="center"><a href="https://raw.githubusercontent.com/RinkyDinkyNooble/infectiouspatch/main/curseforge/images/lootdrop_before.gif" rel="nofollow"><img src="https://raw.githubusercontent.com/RinkyDinkyNooble/infectiouspatch/main/curseforge/images/lootdrop_before.gif" alt="Without the patch: the Lootdrop is announced in chat with the gamerule set to false" width="400"></a></td><td align="center"><a href="https://raw.githubusercontent.com/RinkyDinkyNooble/infectiouspatch/main/curseforge/images/lootdrop_after.gif" rel="nofollow"><img src="https://raw.githubusercontent.com/RinkyDinkyNooble/infectiouspatch/main/curseforge/images/lootdrop_after.gif" alt="With the patch: no announcement in chat with the gamerule set to false" width="400"></a></td></tr><tr><td align="center"><strong><span style="color:#e03e2d">Before: announced with the gamerule off</span></strong></td><td align="center"><strong><span style="color:#2dc26b">After: quiet with the gamerule off</span></strong></td></tr></table>
 
-<span style="color:#2dc26b"><strong>Made</strong></span> for the modpack: [Apocalypse Begins \[Zombie Apocalypse\]](https://www.curseforge.com/minecraft/modpacks/apocalypse-begins-zombie-apocalypse)
+<div style="background-color:#1c121a;border:1px solid #452b3f;color:#f3e8f0"><p style="background-color:#7a2a66;color:#f3e8f0;font-size:13px"><strong>01 // WHAT CHANGES</strong></p><p style="color:#f3e8f0"><span style="color:#eba9d6"><strong>Placed zombies stay.</strong></span> Infectious zombies from spawners, commands and spawn eggs no longer vanish in lit rooms. Light still keeps the wild ones off your streets and out of your base.</p><p style="color:#f3e8f0"><span style="color:#eba9d6"><strong>Barbed wire without the noise.</strong></span> A Giant Zombie standing on it no longer repeats its hurt sound without end, and neither do 18 other mobs. The damage is the same.</p><p style="color:#f3e8f0"><span style="color:#eba9d6"><strong>Quiet Lootdrops.</strong></span> Set the enableLootdrops gamerule to false and the chat message and its sound stop. The crates still land; <a style="color:#eba9d6" href="https://www.curseforge.com/minecraft/mc-mods/bad-mobs" rel="nofollow">Bad Mobs</a> can stop those too.</p><p style="color:#f3e8f0"><span style="color:#eba9d6"><strong>Loot tables decide the drops.</strong></span> The items built into Infectious' mobs no longer drop, so what they leave behind is up to your loot tables or LootJS.</p></div>
 
-***
-
-## Requirements
-
-<table>
-  <tr>
-    <th align="left">Requirement</th>
-    <th align="left">Version</th>
-  </tr>
-  <tr>
-    <td><strong>Mod version</strong></td>
-    <td>1.0.4</td>
-  </tr>
-  <tr>
-    <td><strong>Minecraft</strong></td>
-    <td>1.20.1</td>
-  </tr>
-  <tr>
-    <td><strong>Loader</strong></td>
-    <td>Forge 47 or newer</td>
-  </tr>
-  <tr>
-    <td><strong>Infectious</strong></td>
-    <td>1.7</td>
-  </tr>
-  <tr>
-    <td><strong>Sides</strong></td>
-    <td><strong><span style="color:#3598db">Works on the server alone</span></strong>; clients don't need it</td>
-  </tr>
-</table>
-
-***
-
-## What It Fixes
-
-*   **<span style="color:#2dc26b">Lootdrop message</span>**: The Lootdrop's spawn announcement (tellraw and sound cue) ignored the <strong>enableLootdrops</strong> gamerule entirely, so it played even when the gamerule was set to false. This patch makes it so that <span style="color:#2dc26b"><strong>no message displays</strong></span> when the lootdrop is summoned.
-*   **<span style="color:#e03e2d">Hardcoded drops</span>**: This mod <span style="color:#e03e2d"><strong>disables</strong></span> all hardcoded entity death <span style="color:#f1c40f"><strong>drops</strong></span> mod-wide, so loot can be rebuilt cleanly through LootJS or real loot tables instead.
-*   **<span style="color:#e67e23">Placed zombies in lit places</span>** <span style="color:#3598db">(new in 1.0.3)</span>: Zombies from <strong>spawners, commands, spawn eggs and other placed spawns</strong> now stay in lit places. Infectious removed them as they spawned when no player was within 5 blocks and the spot was lit, which emptied spawners and /summon in lit rooms. <strong>Natural spawns keep that check</strong>, so light still keeps zombies off lit streets and out of bases. This covers the 96 Infectious mob types that have the check.
-*   **<span style="color:#f1c40f">Hurt sound spam</span>** <span style="color:#3598db">(new in 1.0.4)</span>: A Giant Zombie standing on barbed wire played its hurt sound without end. Its hurt sound, and that of 18 other Infectious mobs, now plays <strong>only for hits that count</strong>. Damage is unchanged.
-
-<span style="color:#e03e2d"><strong>NOTE</strong></span>: This mod does <strong>not</strong> connect lootdrop spawning to the gamerule. To disable the lootdrop entity, you can use the mod: [Bad Mobs](https://www.curseforge.com/minecraft/mc-mods/bad-mobs)
-
-The log has one line for each patched class, saying how many changes applied.
-
-***
-
-## Example Showcase
-
-<table>
-  <tr>
-    <td align="center"><a href="https://github.com/RinkyDinkyNooble/infectiouspatch/blob/main/showcase/without_mod.gif?raw=true" rel="nofollow"><img src="https://github.com/RinkyDinkyNooble/infectiouspatch/blob/main/showcase/without_mod.gif?raw=true" alt="Without Mod" width="400"></a></td>
-    <td align="center"><a href="https://github.com/RinkyDinkyNooble/infectiouspatch/blob/main/showcase/with_mod.gif?raw=true" rel="nofollow"><img src="https://github.com/RinkyDinkyNooble/infectiouspatch/blob/main/showcase/with_mod.gif?raw=true" alt="With Mod" width="400"></a></td>
-  </tr>
-  <tr>
-    <td align="center"><span style="color:#e03e2d"><strong>Without</strong></span> the mod</td>
-    <td align="center"><span style="color:#2dc26b"><strong>With</strong></span> the mod</td>
-  </tr>
-  <tr>
-    <td>Regardless of whether the gamerule is enabled, the entity spawns and the message, <strong>"A nearby <span style="color:#2dc26b">Lootdrop</span> will land!"</strong> displays.</td>
-    <td>Regardless of whether the gamerule is enabled, the entity spawns. However, the message does not display, corresponding to the gamerule.</td>
-  </tr>
-</table>
-
-***
-
-## License
-
-You're <span style="color:#2dc26b"><strong>free to use</strong></span> it however you like; include it in modpacks, modify it, redistribute it, use parts of it in your own projects, or publish your own versions. Credit is not required.
-
-[Infectious Patch](https://www.curseforge.com/minecraft/mc-mods/infectious-patch) by [RinkyDinkyNooble](https://www.curseforge.com/members/rinkynooble/projects) is released under the [BSD Zero Clause License (0BSD)](https://github.com/RinkyDinkyNooble/infectiouspatch/blob/main/LICENSE).
+<div style="background-color:#1c121a;border:1px solid #452b3f;color:#f3e8f0"><p style="background-color:#7a2a66;color:#f3e8f0;font-size:13px"><strong>02 // CREDIT</strong></p><p style="color:#f3e8f0">Not affiliated with <a style="color:#eba9d6" href="https://www.curseforge.com/minecraft/mc-mods/infectious-zombie-apocalypse" rel="nofollow">Infectious</a>, which is made by Zcoper. This patch is free to use however you like, in modpacks or in your own mods (<a style="color:#eba9d6" href="https://github.com/RinkyDinkyNooble/infectiouspatch/blob/main/LICENSE" rel="nofollow">0BSD licence</a>).</p></div>
